@@ -160,6 +160,8 @@ body > .wkp .fade-up { opacity: 1 !important; transform: none !important; }
     gap: 10px;
     margin-top: 22px;
 }
+/* the buttons are the hero's last grid row: pull them up so they sit as close to the text as one block */
+.wkp-hero > .wkp-actions { margin-top: -10px; }
 .wkp-btn {
     display: inline-flex;
     align-items: center;
@@ -359,11 +361,12 @@ body > .wkp .wkp-hero.wkp-has-sphere .wkp-ri-stage { display: block; width: min(
 @media (min-width: 861px) {
     body > .wkp .wkp-hero.wkp-has-sphere { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
     body > .wkp .wkp-hero.wkp-has-sphere .wkp-actions { gap: 8px; }
-    body > .wkp .wkp-hero.wkp-has-sphere .wkp-btn { padding: 0 14px; }   /* keeps the four buttons on one row beside the sphere */
+    body > .wkp .wkp-hero.wkp-has-sphere .wkp-actions { grid-column: 1 / -1; }   /* the buttons run under the text and the sphere, on one row */
 }
 @media (max-width: 860px) {
     body > .wkp .wkp-hero.wkp-has-sphere { grid-template-columns: 1fr; }
-    body > .wkp .wkp-hero.wkp-has-sphere .wkp-ri-stage { aspect-ratio: 6 / 5; margin-top: -8px; }   /* the sphere's height is ~2/3 of the width */
+    body > .wkp .wkp-hero.wkp-has-sphere .wkp-ri-stage { aspect-ratio: 6 / 5; margin-top: -8px; }
+    body > .wkp .wkp-hero.wkp-has-sphere .wkp-ri-stage { order: 2; }   /* stacked: text, buttons, then the sphere */   /* the sphere's height is ~2/3 of the width */
 }
 .wkp-ri-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .wkp-ri-stage canvas:active { cursor: grabbing; }
@@ -421,14 +424,15 @@ body > .wkp .wkp-theme:focus-visible { outline: 2px solid var(--wkp-accent); out
                 <small>Computer Science, School of Science · King Mongkut's Institute of Technology Ladkrabang (KMITL)</small>
             </p>
             <p class="wkp-lede">Teaches and researches Computer Vision, Multimodal AI and Data Science, and, through INCORTX, builds real-world AI solutions for public- and private-sector organizations, from healthcare, drug discovery and biometrics to traffic safety, surveillance, energy and industrial inspection.</p>
-            <div class="wkp-actions">
-                <span class="wkp-btn" id="instructor-email" data-u="wasu.ku" data-d="kmitl.ac.th">wasu.ku&#64;kmitl.ac.th</span>
-                <a class="wkp-btn" href="https://linkedin.com/in/wkneil" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a class="wkp-btn" href="https://scholar.google.com/citations?user=7FwrOhIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-                <a class="wkp-btn" href="https://classes.incortx.com" target="_blank" rel="noopener">INCORTX Classes</a>
-            </div>
         </div>
         <div class="wkp-ri-stage"><canvas></canvas></div>
+        <div class="wkp-actions">
+            <span class="wkp-btn" id="instructor-email" data-u="wasu.ku" data-d="kmitl.ac.th">wasu.ku&#64;kmitl.ac.th</span>
+            <a class="wkp-btn" href="https://profile.wkneil.com/work/">Resume / CV</a>
+            <a class="wkp-btn" href="https://linkedin.com/in/wkneil" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="wkp-btn" href="https://scholar.google.com/citations?user=7FwrOhIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+            <a class="wkp-btn" href="https://classes.incortx.com" target="_blank" rel="noopener">INCORTX Classes</a>
+        </div>
     </header>
 
     <!-- Teaching -->
