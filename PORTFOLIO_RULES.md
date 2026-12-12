@@ -17,6 +17,7 @@ This document consolidates all core design rules, layout architectures, export s
   1. **Resume (1-Page)**: A high-level professional summary.
   2. **CV (2-Pages)**: A detailed and comprehensive academic curriculum vitae.
 - Data is mapped statically in HTML elements using values from `WK_CV.json` to enable zero-CORS, lightweight, and offline-compatible rendering.
+- **`WK_CV.json` is local only** (since 2026-12-12): it holds home address, birth date, phone and personal email, so it is no longer in the repo or on the site. It stays in this folder (Google Drive keeps the backup) and `.gitignore` leaves it out. Never add it back to the allowlist; copy only the public facts into the HTML.
 
 ### Resume Layout Rules (1-Page)
 - **Strictly Flat Design**: No timeline lines, no timeline indicator circles, and no timeline dots on the Resume view.
