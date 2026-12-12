@@ -108,6 +108,8 @@ These are the CV page's (`cv/index.html`) design rules. The profile page has its
 
 ## 🖨️ 5. Printer Optimization & Flawless PDF Rules
 
+- **Pre-rendered PDFs (since 2026-12-12):** `.github/workflows/pages.yml` deploys the site and, before that, `.github/scripts/export_pdfs.py` prints `work/` and `personal/` with Chrome to `Wasu_Kudisthalert_Resume.pdf` (1 page) and `Wasu_Kudisthalert_CV.pdf` (2 pages) next to each page — English, masked. Not committed. The **Print PDF** button (`printPdf()`) downloads the file for the current view and falls back to `window.print()` for Thai, revealed names, or a missing file. A PDF that comes out with the wrong page count is not published. The deploy drops `.github/` and this file from the site.
+
 ### Strict Pagination Constraints
 - **Resume Mode** must print on **exactly 1 page**.
 - **CV Mode** must print on **exactly 2 pages**.

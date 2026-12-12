@@ -12,6 +12,7 @@
 !/work/
 !/personal/
 !/about/
+!/.github/
 
 # Junk inside allowed folders
 .DS_Store
