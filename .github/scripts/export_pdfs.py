@@ -1,7 +1,7 @@
 """Print the CV pages to PDF with Chrome, next to each page (run by .github/workflows/pages.yml on the built site):
-    work/Wasu_Kudisthalert_Resume.pdf      work/Wasu_Kudisthalert_CV.pdf
-    personal/Wasu_Kudisthalert_Resume.pdf  personal/Wasu_Kudisthalert_CV.pdf
-English, masked (the page defaults). The pages' "Print PDF" button downloads these; for Thai or revealed it prints live.
+    work/Wasu_Kudisthalert_Resume.pdf     work/Wasu_Kudisthalert_CV.pdf     (+ _TH: Thai)
+    personal/Wasu_Kudisthalert_Resume.pdf personal/Wasu_Kudisthalert_CV.pdf (+ _TH: Thai)
+Masked (the page default). The pages' "Print PDF" button downloads these; with revealed names it prints live.
     python3 export_pdfs.py site
 """
 import asyncio, functools, http.server, socketserver, sys, threading
@@ -12,6 +12,7 @@ ROOT = Path(sys.argv[1]).resolve()
 PORT = 8766
 PAGES = ("work", "personal")
 VIEWS = {"resume": ("Resume", 1), "cv": ("CV", 2)}   # view -> file name, expected page count
+LANGS = {"en": "", "th": "_TH"}                      # lang -> file name suffix
 
 
 def serve():
@@ -30,10 +31,10 @@ async def main():
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1400, "height": 1000})
         for site in PAGES:
-            for view, (name, pages) in VIEWS.items():
-                out = ROOT / site / f"Wasu_Kudisthalert_{name}.pdf"
+            for (view, (name, pages)), (lang, suffix) in ((v, l) for v in VIEWS.items() for l in LANGS.items()):
+                out = ROOT / site / f"Wasu_Kudisthalert_{name}{suffix}.pdf"
                 try:
-                    await page.goto(f"http://127.0.0.1:{PORT}/{site}/?view={view}", wait_until="networkidle")
+                    await page.goto(f"http://127.0.0.1:{PORT}/{site}/?view={view}&lang={lang}", wait_until="networkidle")
                     await page.evaluate("document.fonts.ready")
                     await page.wait_for_timeout(800)
                     await page.emulate_media(media="print")
@@ -46,7 +47,7 @@ async def main():
                     print(f"{out.relative_to(ROOT)}: {n} page(s), {len(pdf) // 1024} KB")
                 except Exception as e:   # the button then falls back to the browser's own print
                     failed += 1
-                    print(f"FAILED {site}/{view}: {e}")
+                    print(f"FAILED {site}/{view}/{lang}: {e}")
         await browser.close()
     httpd.shutdown()
     print(f"done · {failed} failed")

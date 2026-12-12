@@ -1429,11 +1429,11 @@
             applyLanguage(currentLang === 'th' ? 'en' : 'th');
         }
 
-        // ===== PRINT PDF: the deploy prints Wasu_Kudisthalert_Resume.pdf / _CV.pdf next to this page (English, masked)
-        // with Chrome, so every device gets the same A4 pages. Thai, revealed names, or no file yet -> print the live page.
+        // ===== PRINT PDF: the deploy prints Wasu_Kudisthalert_Resume.pdf / _CV.pdf (+ _TH for Thai) next to this page, masked,
+        // with Chrome, so every device gets the same A4 pages. Revealed names, or no file yet -> print the live page.
         function printPdf() {
-            const name = 'Wasu_Kudisthalert_' + (document.body.classList.contains('show-cv') ? 'CV' : 'Resume') + '.pdf';
-            if (currentLang !== 'en' || !document.body.classList.contains('public-mode') || location.protocol === 'file:') { window.print(); return; }
+            const name = 'Wasu_Kudisthalert_' + (document.body.classList.contains('show-cv') ? 'CV' : 'Resume') + (currentLang === 'th' ? '_TH' : '') + '.pdf';
+            if (!document.body.classList.contains('public-mode') || location.protocol === 'file:') { window.print(); return; }
             fetch(name, { method: 'HEAD' }).then(r => {
                 if (!r.ok) throw new Error(r.status);
                 const a = document.createElement('a');
