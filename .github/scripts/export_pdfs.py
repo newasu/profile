@@ -1,6 +1,6 @@
 """Print the CV pages to PDF with Chrome, next to each page (run by .github/workflows/pages.yml on the built site):
     work/Wasu_Kudisthalert_Resume.pdf     work/Wasu_Kudisthalert_CV.pdf     (+ _TH: Thai)
-    personal/Wasu_Kudisthalert_Resume.pdf personal/Wasu_Kudisthalert_CV.pdf (+ _TH: Thai)
+    personal/Wasu_Kudisthalert_Resume_Full.pdf personal/Wasu_Kudisthalert_CV_Full.pdf (+ _TH: Thai)
 Masked (the page default). The pages' "Print PDF" button downloads these; with revealed names it prints live.
     python3 export_pdfs.py site
 """
@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(sys.argv[1]).resolve()
 PORT = 8766
-PAGES = ("work", "personal")
+PAGES = {"work": "", "personal": "_Full"}            # page -> file name suffix (the full CV says so in its name)
 VIEWS = {"resume": ("Resume", 1), "cv": ("CV", 2)}   # view -> file name, expected page count
 LANGS = {"en": "", "th": "_TH"}                      # lang -> file name suffix
 
@@ -30,9 +30,9 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1400, "height": 1000})
-        for site in PAGES:
+        for site, full in PAGES.items():
             for (view, (name, pages)), (lang, suffix) in ((v, l) for v in VIEWS.items() for l in LANGS.items()):
-                out = ROOT / site / f"Wasu_Kudisthalert_{name}{suffix}.pdf"
+                out = ROOT / site / f"Wasu_Kudisthalert_{name}{full}{suffix}.pdf"
                 try:
                     await page.goto(f"http://127.0.0.1:{PORT}/{site}/?view={view}&lang={lang}", wait_until="networkidle")
                     await page.evaluate("document.fonts.ready")

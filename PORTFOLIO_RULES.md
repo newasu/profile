@@ -7,7 +7,7 @@ This document consolidates all core design rules, layout architectures, export s
 ## 📂 1. Portfolio Architecture & Data Profiles
 
 ### Paths (since 2026-12-12)
-- **`/`** (`index.html`) redirects to `/work/`; **`/cv/`** (`cv/index.html`) also redirects to `/work/` (old links, wk.incortx.com).
+- **`/`** (`index.html`) redirects to `/work/`. `/cv/` was removed 2026-12-12 (404); wk.incortx.com now redirects (302) straight to `/work/`.
 - **`work/index.html`** (profile.wkneil.com/work/) is the public Resume / CV: **no phone, home address or birth date**. Everything in §1 to §8 below is about this page (and /personal/) unless it says otherwise.
 - **`personal/index.html`** (profile.wkneil.com/personal/) is the same CV **with** phone and birth date, for applications. Unlisted: `noindex, nofollow`, never linked from another page. Keep it in step with /work/ — the two differ only in the phone line and the Birthdate row.
 - **`about/index.html`** (profile.wkneil.com/about/) is the profile landing page (was `/`). Its rules are in **§9**. The CV's "Profile" button links to `/about/`.
@@ -108,7 +108,7 @@ These are the CV page's (`cv/index.html`) design rules. The profile page has its
 
 ## 🖨️ 5. Printer Optimization & Flawless PDF Rules
 
-- **Pre-rendered PDFs (since 2026-12-12):** `.github/workflows/pages.yml` deploys the site and, before that, `.github/scripts/export_pdfs.py` prints `work/` and `personal/` with Chrome to `Wasu_Kudisthalert_Resume.pdf` (1 page) and `Wasu_Kudisthalert_CV.pdf` (2 pages) next to each page, plus `_TH` copies in Thai — masked. Not committed. The **Print PDF** button (`printPdf()`) downloads the file for the current view and language and falls back to `window.print()` for revealed names or a missing file. A PDF that comes out with the wrong page count is not published. The deploy drops `.github/` and this file from the site.
+- **Pre-rendered PDFs (since 2026-12-12):** `.github/workflows/pages.yml` deploys the site and, before that, `.github/scripts/export_pdfs.py` prints `work/` and `personal/` with Chrome to `Wasu_Kudisthalert_Resume.pdf` (1 page) and `Wasu_Kudisthalert_CV.pdf` (2 pages) next to each page, plus `_TH` copies in Thai — masked. The personal ones carry `_Full` (`Wasu_Kudisthalert_CV_Full.pdf`, `..._CV_Full_TH.pdf`). Not committed. The **Print PDF** button (`printPdf()`) downloads the file for the current view and language and falls back to `window.print()` for revealed names or a missing file. A PDF that comes out with the wrong page count is not published. The deploy drops `.github/` and this file from the site.
 
 ### Strict Pagination Constraints
 - **Resume Mode** must print on **exactly 1 page**.
@@ -215,4 +215,4 @@ These are the CV page's (`cv/index.html`) design rules. The profile page has its
 - Fixed top-right, standalone only, cycles Auto → Light → Dark by setting `data-theme` on `<html>` (Auto removes it). The choice is kept in `localStorage` under `theme` and a one-line script in `<head>` applies it before first paint. Phones pad the page top (76px) so the button never covers the hero.
 
 ### Share preview
-- `og:*` and `twitter:card` tags point at `https://profile.wkneil.com/og-image.png` (1200 × 630, no monogram: name, role, KMITL, URL). Re-render it whenever the name, title or institution changes.
+- `og:*` and `twitter:card` tags point at `https://profile.wkneil.com/og-image.png` (1200 × 630, no monogram: name, role, KMITL, URL `profile.wkneil.com/about`). The CV pages use `work/og-image.png` (kicker "Curriculum Vitae", URL `profile.wkneil.com/work`). Re-render them whenever the name, title, institution or a path changes.
