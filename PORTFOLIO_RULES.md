@@ -6,9 +6,11 @@ This document consolidates all core design rules, layout architectures, export s
 
 ## 📂 1. Portfolio Architecture & Data Profiles
 
-### Two pages
-- **`index.html`** (profile.wkneil.com) is the public profile landing page, also embedded by course landing pages. Its rules are in **§9**.
-- **`cv/index.html`** (profile.wkneil.com/cv/) is the Resume / CV. Everything in §1 to §8 below is about this page unless it says otherwise.
+### Paths (since 2026-12-12)
+- **`/`** (`index.html`) redirects to `/work/`; **`/cv/`** (`cv/index.html`) also redirects to `/work/` (old links, wk.incortx.com).
+- **`work/index.html`** (profile.wkneil.com/work/) is the public Resume / CV: **no phone, home address or birth date**. Everything in §1 to §8 below is about this page (and /personal/) unless it says otherwise.
+- **`personal/index.html`** (profile.wkneil.com/personal/) is the same CV **with** phone and birth date, for applications. Unlisted: `noindex, nofollow`, never linked from another page. Keep it in step with /work/ — the two differ only in the phone line and the Birthdate row.
+- **`about/index.html`** (profile.wkneil.com/about/) is the profile landing page (was `/`). Its rules are in **§9**. The CV's "Profile" button links to `/about/`.
 
 ### Dual-Mode Separation Rule
 - **cv/index.html** operates in two separate modes controlled by the interactive header tabs:

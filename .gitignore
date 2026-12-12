@@ -10,6 +10,9 @@
 !/WK_CV.json
 !/PORTFOLIO_RULES.md
 !/cv/
+!/work/
+!/personal/
+!/about/
 
 # Junk inside allowed folders
 .DS_Store
